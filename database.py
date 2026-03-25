@@ -1,0 +1,13 @@
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.orm import DeclarativeBase
+
+URl = "sqlite+aiosqlite:///./main.db"
+engine = create_async_engine(URl)
+LocalSession = async_sessionmaker(engine)
+
+class Base(DeclarativeBase):
+    pass
+
+async def get_db():
+    async with LocalSession() as session:
+        yield session
